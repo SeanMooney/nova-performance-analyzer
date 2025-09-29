@@ -8,17 +8,17 @@ This is a **system performance analysis tool** for OpenStack Nova components. It
 
 ## Commands
 
-### Nova Performance Analysis (Enhanced)
+### Nova Performance Analysis
 ```bash
-./analyze_nova.sh                                    # Complete pipeline: convert + analyze
-python3 atop_converter.py atop.bin.new <output.json>  # Convert atop binary to JSON
-python3 nova_analyzer.py <data.json>                  # Analyze Nova performance data
+./analyze_nova.sh                                        # Complete pipeline: convert + analyze
+uv run nova-convert <input.bin> <output.json>          # Convert atop binary to JSON
+uv run nova-analyze <data.json>                        # Analyze Nova performance data
 ```
 
-### Type Checking
+### Development Commands
 ```bash
-mypy nova_analyzer.py      # Check nova_analyzer (~325 lines)
-mypy atop_converter.py     # Check atop_converter (~283 lines)
+uv sync                    # Install dependencies
+uv run mypy nova_analyzer.py atop_converter.py  # Type checking
 ```
 
 ## Architecture
@@ -52,9 +52,10 @@ atop.bin.new → atop_converter.py → JSON records → nova_analyzer.py → Ana
 ## Development Requirements
 
 - **Python 3.13+** (currently using 3.13.7)
-- **Standard library only** - no external dependencies
-- **MyPy available** at `/usr/bin/mypy` for type checking
+- **uv** for dependency management and execution
+- **Standard library only** - no runtime dependencies
 - **Binary dependency:** `atop` command must be available in PATH
+- **Dev dependencies:** MyPy for type checking
 
 ## Key Implementation Details
 
